@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
+          crossorigin="anonymous">
+
+    <title>Product Details | TechStore</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background: linear-gradient(90deg, #ff758c, #ff7eb3);
+        }
+        .navbar .nav-link, 
+        .navbar .navbar-brand {
+            color: white !important;
+            font-weight: 500;
+        }
+        .navbar .nav-link:hover {
+            color: #ffe6f0 !important;
+        }
+
+        /* Product details */
+        .product-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            padding: 30px;
+            margin-top: 100px;
+        }
+        .product-img {
+            border-radius: 15px;
+            max-height: 350px;
+            object-fit: contain;
+            transition: transform .3s ease-in-out;
+        }
+        .product-img:hover {
+            transform: scale(1.05);
+        }
+        .btn-custom {
+            background: linear-gradient(90deg, #ff758c, #ff7eb3);
+            border: none;
+            color: white;
+            font-weight: 500;
+            border-radius: 10px;
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand font-weight-bold" href="#">TechStore</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" 
+                data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" 
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/user/shop}">Shop</a></li>
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link" th:href="@{/login}">Login</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/logout}">Logout</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/user/cart}"><i class="fas fa-shopping-cart"></i> Cart</a>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link" th:text="${cartCount}"></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Product Section -->
+<div class="container">
+    <div class="row product-container">
+        <!-- Product Image -->
+        <div class="col-md-5 d-flex justify-content-center align-items-center">
+            <img th:src="@{${'/productImages/'+ product.imageName}}" 
+                 class="product-img img-fluid" alt="">
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-7 mt-4 mt-md-0">
+            <h2 class="font-weight-bold mb-3" th:text="${product.name}"></h2>
+            <p class="text-muted" th:text="${product.category.name}"></p>
+            <h3 class="text-danger mb-3">₹ <span th:text="${product.price}"></span></h3>
+            
+            <h5 class="mb-3">Weight: <span th:text="${product.weight}"></span> grams</h5>
+            
+            <p class="text-secondary" th:text="${product.description}"></p>
+            
+            <a th:href="@{/user/addToCart/{id}(id = ${product.id})}" class="btn btn-custom">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

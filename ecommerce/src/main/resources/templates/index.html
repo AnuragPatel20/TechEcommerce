@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MobileKart - Home</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #211618, #0b090a);
+      padding: 0.9rem 1rem;
+    }
+    .navbar .nav-link,
+    .navbar .navbar-brand {
+      color: white !important;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero-banner {
+     background: linear-gradient(135deg, #ffd8d9, #fad0c4);
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      text-align: center;
+    }
+    .hero-banner h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    /* Category Cards */
+    .category-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .category-card i {
+      margin-bottom: 15px;
+    }
+
+    /* Product Cards */
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+    .product-img {
+      height: 220px;
+      object-fit: contain;
+    }
+
+    /* Promo */
+    .promo-banner {
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-radius: 12px;
+      margin: 60px 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+/* AMAZON STYLE FOOTER */
+.footer-amazon {
+  background: #232f3e;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.footer-top {
+  background: #37475a;
+  padding: 10px;
+}
+.footer-top a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links {
+  padding: 40px 0;
+}
+.footer-links h6 {
+  color: white;
+  margin-bottom: 15px;
+}
+.footer-links p {
+  margin: 5px 0;
+  cursor: pointer;
+}
+.footer-links p:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  background: #131a22;
+  padding: 15px;
+  font-size: 13px;
+}
+
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1e1817, #110b0e);
+      color: white;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand font-weight-bold" th:href="@{/}">
+      <i class="fas fa-mobile-alt mr-2"></i>TechStore
+    </a>
+    <button class="navbar-toggler text-white" type="button" data-toggle="collapse"
+            data-target="#navbarNav" aria-controls="navbarNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon bg-light"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/user/shop}">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/user/cart}"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+        <li class="nav-item"><span class="badge badge-warning p-2 ml-2" th:text="${cartCount}">0</span></li>
+        <li class="nav-item"><a class="btn btn-light btn-sm ml-3" th:href="@{/login}">Login</a></li>
+        <li class="nav-item"><a class="btn btn-light btn-sm ml-3" th:href="@{/register}">Register</a></li>
+        
+        <li class="nav-item" ><a class="btn btn-danger btn-sm ml-3" th:href="@{/logout}">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-banner">
+  <div>
+    <h1 data-aos="fade-down">Your Smart Tech Store</h1>
+    <p class="lead" data-aos="fade-up">Latest smartphones & accessories at unbeatable prices</p>
+    <a th:href="@{/user/shop}" class="btn btn-light btn-lg mt-3" data-aos="zoom-in">Shop Now</a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="mb-4 text-dark text-center" data-aos="fade-up">Shop by Category</h2>
+    <div class="row">
+      <div class="col-md-4 col-lg-2 mb-4" data-aos="zoom-in">
+        <div class="category-card">
+          <i class="fas fa-mobile-alt fa-2x text-primary"></i>
+          <h6>Smartphones</h6>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2 mb-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="category-card">
+          <i class="fas fa-headphones-alt fa-2x text-success"></i>
+          <h6>Headphones</h6>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2 mb-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="category-card">
+          <i class="fas fa-bolt fa-2x text-danger"></i>
+          <h6>Power Banks</h6>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2 mb-4" data-aos="zoom-in" data-aos-delay="300">
+        <div class="category-card">
+          <i class="fas fa-tablet-alt fa-2x text-info"></i>
+          <h6>Tablets</h6>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2 mb-4" data-aos="zoom-in" data-aos-delay="400">
+        <div class="category-card">
+          <i class="fas fa-laptop fa-2x text-warning"></i>
+          <h6>Laptops</h6>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg-2 mb-4" data-aos="zoom-in" data-aos-delay="500">
+        <div class="category-card">
+          <i class="fas fa-clock fa-2x text-purple"></i>
+          <h6>Smart Watches</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="container" data-aos="flip-left">
+  <div class="promo-banner">
+    <h3>Exclusive Launch Offer!</h3>
+    <p>Get 15% off on accessories with any smartphone purchase. Use code <strong>MOBILE15</strong></p>
+    <a th:href="@{/user/shop}" class="btn btn-outline-light">Explore Now</a>
+  </div>
+</div>
+
+
+      <!-- AMAZON STYLE FOOTER -->
+<footer class="footer-amazon">
+
+  <!-- Back to top -->
+  <div class="footer-top text-center">
+    <a href="#">Back to top</a>
+  </div>
+
+  <!-- Main Links -->
+  <div class="container footer-links">
+    <div class="row">
+
+      <div class="col-md-3">
+        <h6>Get to Know Us</h6>
+        <p>About Us</p>
+        <p>Careers</p>
+        <p>Press Releases</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Connect with Us</h6>
+        <p>Facebook</p>
+        <p>Instagram</p>
+        <p>Twitter</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Make Money with Us</h6>
+        <p>Sell on TechStore</p>
+        <p>Affiliate Program</p>
+        <p>Advertise Products</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Let Us Help You</h6>
+        <p>Your Account</p>
+        <p>Returns Centre</p>
+        <p>Help</p>
+      </div>
+
+    </div>
+  </div>
+
+ 
+
+
+<!-- FOOTER -->
+<footer class="footer py-4 text-center mt-5">
+  <div class="container">
+    <p class="mb-0">© 2025 MobileKart — Your Smart Tech Store</p>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+</body>
+</html>
+

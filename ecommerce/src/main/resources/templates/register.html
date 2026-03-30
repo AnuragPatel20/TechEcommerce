@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - TechStore</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Floating shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.25;
+  filter: blur(10px);
+  animation: float 8s ease-in-out infinite;
+}
+
+.shape1 {
+  width: 150px;
+  height: 150px;
+  top: 8%;
+  left: 5%;
+  background: #00f2fe;
+}
+
+.shape2 {
+  width: 200px;
+  height: 200px;
+  bottom: 8%;
+  right: 10%;
+  background: #ff00cc;
+  animation-delay: 2s;
+}
+
+.shape3 {
+  width: 100px;
+  height: 100px;
+  top: 70%;
+  left: 20%;
+  background: #00ff87;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-25px); }
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: #00f2fe !important;
+}
+
+/* Glass Card */
+.register-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 480px;
+  margin-top: 60px;
+  animation: fadeUp 1s ease;
+  z-index: 2;
+  color: #fff;
+}
+
+.register-container h2 {
+  font-weight: 700;
+  text-align: center;
+  color: #00f2fe;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 12px;
+  padding-left: 45px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  transition: all 0.3s;
+}
+
+.form-control::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.form-control:focus {
+  border-color: #00f2fe;
+  box-shadow: 0 0 10px rgba(0,242,254,0.5);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* Icons */
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00f2fe;
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,242,254,0.4);
+}
+
+/* Links */
+.extra-links a {
+  color: #00f2fe;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <!-- Floating Background Shapes -->
+  <div class="bg-shape shape1"></div>
+  <div class="bg-shape shape2"></div>
+  <div class="bg-shape shape3"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand font-weight-bold" th:href="@{/}">
+        <i class="fas fa-mobile-alt mr-2"></i>TechStore
+      </a>
+      <button class="navbar-toggler text-white" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon bg-light"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/user/shop}">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/user/cart}"><i class="fas fa-shopping-cart"></i> Cart</a>
+          </li>
+          <li class="nav-item"><span class="badge badge-warning p-2 ml-2" th:text="${cartCount}">0</span></li>
+          <li class="nav-item"><a class="btn btn-light btn-sm ml-3" th:href="@{/login}">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- REGISTER CARD -->
+  <div class="register-container" data-aos="zoom-in">
+    <h2>Create Account ✨</h2>
+    <p class="text-center text-muted">Join us and start shopping</p>
+
+    <!-- Success Message -->
+  <div th:if="${message}">
+  <div class="alert alert-success" role="alert">
+    <p th:text="${message}"></p>
+  </div>
+</div>
+
+
+
+    <form th:action="@{/do-register}" method="post" th:object="${user}">
+      <div class="form-group position-relative">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" th:field="*{name}" placeholder="Full Name" class="form-control form-control-lg" required>
+      </div>
+
+      <div class="form-group position-relative">
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" th:field="*{email}" placeholder="Email Address" class="form-control form-control-lg"
+          required>
+      </div>
+
+      <div class="form-group position-relative">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" th:field="*{password}" placeholder="Password" class="form-control form-control-lg"
+          required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg">Register</button>
+    </form>
+
+    <div class="extra-links">
+      <p class="mt-3">
+        Already have an account? <a th:href="@{/login}">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+
+</body>
+
+</html>
